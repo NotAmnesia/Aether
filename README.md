@@ -8,76 +8,77 @@ Clean architecture. Production-oriented patterns. Built to scale.
 
 ## Overview
 
-Aether provides a solid foundation of reusable systems so you can focus on actual game logic instead of rewriting the same utilities repeatedly.
+Aether is a modular framework designed for serious Roblox development. It gives you a solid foundation of reusable systems so you can focus on game logic instead of rewriting the same utilities over and over.
 
-### Goals
-- Clean separation of concerns
-- Easy to extend
-- Minimal magic
-- Useful out of the box
-- Suitable for both small games and larger experiences
+---
+
+## Full Module List
+
+### Core Systems
+| Module | Description |
+|--------|-------------|
+| **Core** | Service locator + bootstrap lifecycle |
+| **Network** | RemoteEvent / RemoteFunction wrappers |
+| **Data** | Session system + DataStore wrapper |
+| **Config** | Central settings |
+
+### Gameplay
+| Module | Description |
+|--------|-------------|
+| **Combat** | DamageService, Hitbox, Weapon template |
+| **Inventory** | Full item inventory system |
+| **Party** | Party / squad system |
+| **Vehicle** | Enter / exit + occupancy tracking |
+| **Character** | Humanoid & character utilities |
+| **Player** | Player lookup helpers |
+
+### UI & Feedback
+| Module | Description |
+|--------|-------------|
+| **UI** | Notifications, Button, Panel |
+| **Camera** | Shake, FOV, LookAt |
+| **Effects** | Flash, Pulse, SpawnPart, FadeOut |
+| **Sound** | Play / PlayAt helpers |
+| **Dialogue** | Data-driven dialogue system |
+| **Prompt** | ProximityPrompt factory |
+
+### Admin & Security
+| Module | Description |
+|--------|-------------|
+| **Admin** | Command framework + Basic + Moderation commands |
+| **Security** | Argument validation helpers |
+
+### Utilities
+| Module | Description |
+|--------|-------------|
+| **Util** | Maid, Signal, Table, Math, Cooldown, Raycast, String, Number |
 
 ---
 
 ## Structure
 
 ```
-Aether/
-├── src/
-│   ├── Core/              # Bootstrap + service locator
-│   ├── Network/           # Remote wrappers
-│   ├── Data/              # DataStore + sessions
-│   ├── UI/                # Notifications + button factory
-│   ├── Admin/             # Command system + basic commands
-│   ├── Character/         # Character utilities
-│   ├── Security/          # Validation helpers
-│   ├── Inventory/         # Inventory system
-│   ├── Camera/            # Camera shake, FOV, look-at
-│   ├── Effects/           # VFX helpers
-│   ├── Sound/             # Sound playback helpers
-│   ├── Player/            # Player utilities
-│   ├── Config/            # Central settings
-│   └── Util/              # Maid, Signal, Table, Math, Cooldown, Raycast
-├── docs/
-└── examples/
-```
-
----
-
-## Modules
-
-| Module | Description |
-|--------|-------------|
-| **Core** | Service locator + lifecycle |
-| **Network** | RemoteEvent / RemoteFunction helpers |
-| **Data** | Session + DataStore wrapper |
-| **UI** | Notifications + Button factory |
-| **Admin** | Command framework + basic commands |
-| **Character** | Humanoid / character helpers |
-| **Security** | Argument validation |
-| **Inventory** | Simple item inventory system |
-| **Camera** | Shake, FOV, LookAt |
-| **Effects** | Flash, Pulse, SpawnPart, FadeOut |
-| **Sound** | Play / PlayAt helpers |
-| **Player** | Common player lookups |
-| **Config** | Central settings table |
-| **Util** | Maid, Signal, Table, Math, Cooldown, Raycast |
-
----
-
-## Quick Start
-
-```lua
-local Aether = require(path.to.Aether.Core)
-
--- Register systems you want
-local CommandService = require(path.to.Admin.CommandService)
-Aether:Register("Commands", CommandService)
-
-local BasicCommands = require(path.to.Admin.Commands.BasicCommands)
-BasicCommands.Register(CommandService)
-
-Aether:Start()
+src/
+├── Core/
+├── Network/
+├── Data/
+├── UI/
+├── Admin/
+│   └── Commands/
+├── Character/
+├── Security/
+├── Inventory/
+├── Camera/
+├── Effects/
+├── Sound/
+├── Player/
+├── Combat/
+├── Party/
+├── Dialogue/
+├── Vehicle/
+├── Prompt/
+├── Config/
+└── Util/
 ```
 
 ---
@@ -88,14 +89,13 @@ Aether:Start()
 - Avoid god modules
 - One-way dependencies
 - Easy to delete what you don’t need
-- Validate everything coming from the client
+- Always validate client data
 
 ---
 
 ## Status
 
-Actively expandable foundation.  
-More systems (combat, parties, vehicles, etc.) can be layered on top cleanly.
+Large foundation, ready to be extended further for specific game genres.
 
 ---
 
