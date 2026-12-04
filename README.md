@@ -8,15 +8,14 @@ Clean architecture. Production-oriented patterns. Built to scale.
 
 ## Overview
 
-Aether is a modular framework designed for serious Roblox development.  
-It provides a solid foundation of reusable systems so you can focus on game logic instead of rewriting the same utilities over and over.
+Aether provides a solid foundation of reusable systems so you can focus on actual game logic instead of rewriting the same utilities repeatedly.
 
-### Core Goals
+### Goals
 - Clean separation of concerns
-- Strict typing where useful
 - Easy to extend
-- Minimal magic, maximum clarity
-- Ready for both small games and large experiences
+- Minimal magic
+- Useful out of the box
+- Suitable for both small games and larger experiences
 
 ---
 
@@ -25,48 +24,59 @@ It provides a solid foundation of reusable systems so you can focus on game logi
 ```
 Aether/
 ├── src/
-│   ├── Core/           # Bootstrap, services, lifecycle
-│   ├── Network/        # RemoteEvent/Function wrappers
-│   ├── Data/           # DataStore + session management
-│   ├── UI/             # UI components & utilities
-│   ├── Admin/          # Command system & moderation tools
-│   ├── Character/      # Character & humanoid helpers
-│   ├── Security/       # Anti-exploit helpers & validation
-│   ├── Camera/         # Camera utilities
-│   ├── Effects/        # VFX / feedback helpers
-│   └── Util/           # Shared utilities
+│   ├── Core/              # Bootstrap + service locator
+│   ├── Network/           # Remote wrappers
+│   ├── Data/              # DataStore + sessions
+│   ├── UI/                # Notifications + button factory
+│   ├── Admin/             # Command system + basic commands
+│   ├── Character/         # Character utilities
+│   ├── Security/          # Validation helpers
+│   ├── Inventory/         # Inventory system
+│   ├── Camera/            # Camera shake, FOV, look-at
+│   ├── Effects/           # VFX helpers
+│   ├── Sound/             # Sound playback helpers
+│   ├── Player/            # Player utilities
+│   ├── Config/            # Central settings
+│   └── Util/              # Maid, Signal, Table, Math, Cooldown, Raycast
 ├── docs/
 └── examples/
 ```
 
 ---
 
-## Modules (Current)
+## Modules
 
 | Module | Description |
 |--------|-------------|
-| **Core** | Service locator, lifecycle, bootstrap |
-| **Network** | Safe remote wrappers + rate limiting patterns |
-| **Data** | DataStore2-style session + autosave helpers |
-| **UI** | Lightweight component system + notifications |
-| **Admin** | Extensible command framework |
-| **Character** | Character loading, humanoid utilities |
-| **Security** | Sanity checks, remote validation helpers |
-| **Util** | Signal, Maid, Table, String, Math helpers |
-
-More systems will be added over time.
+| **Core** | Service locator + lifecycle |
+| **Network** | RemoteEvent / RemoteFunction helpers |
+| **Data** | Session + DataStore wrapper |
+| **UI** | Notifications + Button factory |
+| **Admin** | Command framework + basic commands |
+| **Character** | Humanoid / character helpers |
+| **Security** | Argument validation |
+| **Inventory** | Simple item inventory system |
+| **Camera** | Shake, FOV, LookAt |
+| **Effects** | Flash, Pulse, SpawnPart, FadeOut |
+| **Sound** | Play / PlayAt helpers |
+| **Player** | Common player lookups |
+| **Config** | Central settings table |
+| **Util** | Maid, Signal, Table, Math, Cooldown, Raycast |
 
 ---
 
-## Getting Started
+## Quick Start
 
-1. Place the `src` folder into your game (ReplicatedStorage or a shared location).
-2. Require the main bootstrap from a Server Script and Client Script.
-3. Start registering your own systems on top of Aether.
-
-Example (Server):
 ```lua
-local Aether = require(path.to.Aether)
+local Aether = require(path.to.Aether.Core)
+
+-- Register systems you want
+local CommandService = require(path.to.Admin.CommandService)
+Aether:Register("Commands", CommandService)
+
+local BasicCommands = require(path.to.Admin.Commands.BasicCommands)
+BasicCommands.Register(CommandService)
+
 Aether:Start()
 ```
 
@@ -74,18 +84,18 @@ Aether:Start()
 
 ## Philosophy
 
-- Prefer explicit over implicit
+- Explicit over implicit
 - Avoid god modules
-- Keep dependencies one-way
-- Document public APIs
-- Make it easy to delete what you don’t need
+- One-way dependencies
+- Easy to delete what you don’t need
+- Validate everything coming from the client
 
 ---
 
 ## Status
 
-Early but ambitious.  
-The foundation is being built properly so it can grow without collapsing.
+Actively expandable foundation.  
+More systems (combat, parties, vehicles, etc.) can be layered on top cleanly.
 
 ---
 
@@ -95,4 +105,4 @@ MIT
 
 ---
 
-Built by [x3](https://github.com/NotAmnesia) / NotAmnesia
+Built by [x3](https://github.com/NotAmnesia)
